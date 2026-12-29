@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="FADHILI STORE - نظام إدارة المحل">
+  <title>FADHILI STORE</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">FS</div>
+    <div class="brand">
+      <h1>FADHILI STORE</h1>
+      <p>نظام إدارة المحل الذكي</p>
+    </div>
+    <button class="icon-btn" id="themeInfo" aria-label="معلومات التطبيق">ⓘ</button>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">لوحة التحكم</p>
+        <h2>أهلاً بك في محلك</h2>
+        <p class="muted">كل عمليات المحل في مكان واحد.</p>
+      </div>
+      <span class="live-dot">يعمل محلياً</span>
+    </section>
+
+    <section class="stats-grid" aria-label="ملخص المحل">
+      <article class="stat-card">
+        <span class="stat-icon">▦</span>
+        <p>المنتجات</p>
+        <strong id="productCount">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">▣</span>
+        <p>مبيعات اليوم</p>
+        <strong id="salesToday">0 د.ع</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">◈</span>
+        <p>ديون الزبائن</p>
+        <strong id="debtsTotal">0 د.ع</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">⌂</span>
+        <p>المخازن</p>
+        <strong id="warehouseCount">1</strong>
+      </article>
+    </section>
+
+    <section class="section-head">
+      <div>
+        <p class="eyebrow">الوصول السريع</p>
+        <h2>أقسام النظام</h2>
+      </div>
+    </section>
+
+    <section class="modules-grid">
+      <button class="module-card" data-module="products"><span>▦</span><b>المنتجات والمخزون</b><small>بحث، كميات، باركود</small></button>
+      <button class="module-card" data-module="sales"><span>▣</span><b>المبيعات والفواتير</b><small>تسجيل عمليات البيع</small></button>
+      <button class="module-card" data-module="customers"><span>♙</span><b>الزبائن والديون</b><small>أرصدة وتسديدات</small></button>
+      <button class="module-card" data-module="warehouses"><span>⌂</span><b>المخازن</b><small>المخزون والتحويلات</small></button>
+      <button class="module-card" data-module="suppliers"><span>⇄</span><b>الموردون والمشتريات</b><small>فواتير الشراء</small></button>
+      <button class="module-card" data-module="reports"><span>▤</span><b>التقارير</b><small>المبيعات والأرباح</small></button>
+      <button class="module-card" data-module="warranty"><span>◷</span><b>الضمان والصيانة</b><small>الأجهزة والكفالات</small></button>
+      <button class="module-card" data-module="settings"><span>⚙</span><b>الإعدادات</b><small>إعدادات النظام والنسخ</small></button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">إدارة المخزون</p>
+          <h2>بحث سريع عن منتج</h2>
+        </div>
+        <span class="gold-tag">بحث فوري</span>
+      </div>
+      <label class="search-box">
+        <span>⌕</span>
+        <input id="productSearch" type="search" placeholder="اكتب اسم المنتج أو الباركود..." autocomplete="off">
+      </label>
+      <div id="searchResults" class="search-results">
+        <p class="empty">ابدأ بكتابة اسم المنتج للبحث في المخزون.</p>
+      </div>
+    </section>
+
+    <section class="panel notice">
+      <span class="notice-icon">✦</span>
+      <div>
+        <b>المرحلة الأولى: تأسيس الواجهة</b>
+        <p>هذه نسخة تأسيسية تعمل دون تسجيل دخول وتحفظ بيانات التجربة على هذا الجهاز. سنضيف إدارة المنتجات والمبيعات والمزامنة بين الأجهزة في المراحل التالية.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a class="active" href="#home"><span>⌂</span>الرئيسية</a>
+    <button data-module="products"><span>▦</span>المخزون</button>
+    <button data-module="sales"><span>▣</span>المبيعات</button>
+    <button data-module="customers"><span>♙</span>الزبائن</button>
+    <button data-module="settings"><span>☰</span>المزيد</button>
+  </nav>
+
+  <dialog id="moduleDialog" class="module-dialog">
+    <form method="dialog"><button class="close-btn" aria-label="إغلاق">×</button></form>
+    <p class="eyebrow">FADHILI STORE</p>
+    <h2 id="dialogTitle">القسم</h2>
+    <p id="dialogText">سيتم تجهيز هذا القسم ضمن مراحل بناء النظام.</p>
+    <div class="dialog-actions">
+      <button class="primary-btn" id="dialogOk">حسناً</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
